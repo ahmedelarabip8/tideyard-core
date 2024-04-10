@@ -1,0 +1,55 @@
+import math
+import re
+
+
+UNIDADES = {
+    "m3/s": 1.0,
+    "m3/h": 0.0002777777777777778,
+    "l/s": 0.001,
+    "l/min": 1.6666666666666667e-05,
+    "l/h": 2.7777777777777776e-07,
+    "gpm": 6.30901964e-05,
+    "cfm": 0.0004719474432,
+    "cfs": 0.028316846592,
+}
+
+ALIAS = {
+    "metroscubicosporsegundo": "m3/s",
+    "m3h": "m3/h",
+    "lps": "l/s",
+    "litrosporsegundo": "l/s",
+    "lpm": "l/min",
+    "litrosporminuto": "l/min",
+    "lph": "l/h",
+    "galonesporminuto": "gpm",
+    "ft3/min": "cfm",
+    "ft3/s": "cfs",
+}
+
+NOMBRES = {
+    "m3/s": "m3/s",
+    "m3/h": "m3/h",
+    "l/s": "l/s",
+    "l/min": "l/min",
+    "l/h": "l/h",
+    "gpm": "gpm",
+    "cfm": "cfm",
+    "cfs": "cfs",
+}
+
+BASE = "m3/s"
+
+ESCALA = ("l/h", "l/min", "l/s", "m3/s")
+
+CIFRAS = 6
+
+PATRON = re.compile(r"^\s*([+-]?\d+(?:[.,]\d+)?)\s*([^\s\d][^\s]*)\s*$")
+
+
+def canon(unidad):
+    """El simbolo canonico de una unidad escrita de cualquier forma."""
+    clave = unidad.strip().lower().replace(" ", "")
+    clave = ALIAS.get(clave, clave)
+    if clave not in UNIDADES:
+        raise ValueError("no conozco la unidad %r" % unidad)
+    return clave
