@@ -24,3 +24,9 @@ def test_canon_deja_quietas_las_claves_de_la_tabla():
     for escrito, clave in ALIAS.items():
         assert canon(escrito) == clave
         assert clave in UNIDADES
+
+
+def test_canon_con_algo_que_no_es_texto():
+    for malo in [None, 5, 2.5, ["m3/s"], ("m3/s",)]:
+        with pytest.raises(ValueError):
+            canon(malo)
