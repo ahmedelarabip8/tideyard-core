@@ -1,0 +1,11 @@
+[project]
+name = "tideyard-core"
+version = "0.1.0"
+description = "Caudales en litros por minuto, m3/h, galones por minuto y cfm"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+keywords = ["caudal", "unidades", "conversion", "litros", "python"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
