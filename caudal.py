@@ -48,6 +48,8 @@ PATRON = re.compile(r"^\s*([+-]?\d+(?:[.,]\d+)?)\s*([^\s\d][^\s]*)\s*$")
 
 def canon(unidad):
     """El simbolo canonico de una unidad escrita de cualquier forma."""
+    if not isinstance(unidad, str):
+        raise ValueError("la unidad se escribe con letras")
     clave = unidad.strip().lower().replace(" ", "")
     clave = ALIAS.get(clave, clave)
     if clave not in UNIDADES:
