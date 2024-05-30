@@ -55,3 +55,8 @@ def canon(unidad):
     if clave not in UNIDADES:
         raise ValueError("no conozco la unidad %r" % unidad)
     return clave
+
+
+def factor(unidad):
+    """Cuantas unidades base vale una unidad."""
+    return UNIDADES[canon(unidad)]
