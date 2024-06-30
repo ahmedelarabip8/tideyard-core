@@ -14,3 +14,11 @@ mejor(4.166666666666667e-05, "m3/s")  # (2.5, 'l/min')
 tabla(1, "m3/s", ["m3/h", "l/s"])     # {'l/s': 1000.0, 'm3/h': 3600.0}
 suma(["2 l/min", "500 m3/s"])         # (30000002.0, 'l/min')
 ```
+
+## Estructura
+
+```
+caudal.py  modulo principal
+tests/     tests con pytest
+docs/      notas de diseno
+```
