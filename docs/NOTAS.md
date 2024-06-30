@@ -1,0 +1,3 @@
+# Notas de diseno
+
+Todos los factores de UNIDADES estan contra m3/s y son floats, no fracciones exactas: el galon por minuto sale de 3.785411784 litros entre 60 segundos y el cfm de 0.028316846592 metros cubicos entre 60: los dos numeros de arriba son exactos por definicion y las dos divisiones no. Convertir es multiplicar por un factor y dividir por otro, asi que el viaje de ida y vuelta deja un error relativo del orden de 1e-16 y por eso los tests comparan con math.isclose y nunca con ==. Guardar los factores como Fraction se penso y se dejo: obligaria a que toda la libreria devolviera objetos en lugar de numeros, y para medir una pantalla o un tubo eso no paga.
