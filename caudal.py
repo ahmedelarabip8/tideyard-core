@@ -60,3 +60,8 @@ def canon(unidad):
 def factor(unidad):
     """Cuantas unidades base vale una unidad."""
     return UNIDADES[canon(unidad)]
+
+
+def convierte(cantidad, desde, hacia):
+    """Pasa una cantidad de una unidad a otra."""
+    return cantidad * factor(desde) / factor(hacia)
