@@ -1,8 +1,9 @@
 import math
+import random
 
 import pytest
 
-from caudal import ALIAS, BASE, ESCALA, UNIDADES, canon, factor
+from caudal import ALIAS, BASE, ESCALA, UNIDADES, canon, convierte, factor
 
 
 def test_canon_de_los_simbolos_y_de_los_nombres():
@@ -51,3 +52,37 @@ def test_la_escala_va_de_menor_a_mayor():
     assert factores == sorted(factores)
     assert len(set(factores)) == len(factores)
     assert all(u in UNIDADES for u in ESCALA)
+
+
+def test_convierte_entre_unidades():
+    assert math.isclose(convierte(1, "l/min", "gpm"), 0.2641720523581484)
+    assert math.isclose(convierte(2.5, "l/min", "m3/s"), 4.166666666666667e-05)
+    assert convierte(0.0, "l/min", "gpm") == 0.0
+
+
+def test_convertir_a_la_misma_unidad_no_toca_el_numero():
+    rnd = random.Random(1)
+    for unidad in sorted(UNIDADES):
+        for _ in range(20):
+            x = rnd.uniform(-1000.0, 1000.0)
+            assert math.isclose(convierte(x, unidad, unidad), x)
+
+
+def test_ir_y_volver_devuelve_lo_de_antes():
+    rnd = random.Random(2)
+    todas = sorted(UNIDADES)
+    for _ in range(400):
+        a, b = rnd.choice(todas), rnd.choice(todas)
+        x = rnd.uniform(-10000.0, 10000.0)
+        ida = convierte(x, a, b)
+        assert math.isclose(convierte(ida, b, a), x, rel_tol=1e-09)
+
+
+def test_convertir_en_dos_pasos_es_como_en_uno():
+    rnd = random.Random(3)
+    todas = sorted(UNIDADES)
+    for _ in range(400):
+        a, b, c = [rnd.choice(todas) for _ in range(3)]
+        x = rnd.uniform(0.1, 1000.0)
+        doble = convierte(convierte(x, a, b), b, c)
+        assert math.isclose(doble, convierte(x, a, c), rel_tol=1e-09)
