@@ -64,4 +64,6 @@ def factor(unidad):
 
 def convierte(cantidad, desde, hacia):
     """Pasa una cantidad de una unidad a otra."""
+    if not math.isfinite(cantidad):
+        raise ValueError("la cantidad tiene que ser un numero de verdad")
     return cantidad * factor(desde) / factor(hacia)
