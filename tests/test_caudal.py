@@ -86,3 +86,9 @@ def test_convertir_en_dos_pasos_es_como_en_uno():
         x = rnd.uniform(0.1, 1000.0)
         doble = convierte(convierte(x, a, b), b, c)
         assert math.isclose(doble, convierte(x, a, c), rel_tol=1e-09)
+
+
+def test_convierte_con_numeros_que_no_lo_son():
+    for malo in [float("nan"), float("inf"), float("-inf")]:
+        with pytest.raises(ValueError):
+            convierte(malo, BASE, BASE)
