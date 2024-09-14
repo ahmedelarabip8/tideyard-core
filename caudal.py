@@ -1,5 +1,7 @@
 """Conversion de unidades de caudal."""
 
+from __future__ import annotations
+
 import math
 import re
 
@@ -50,7 +52,7 @@ CIFRAS = 6
 PATRON = re.compile(r"^\s*([+-]?\d+(?:[.,]\d+)?)\s*([^\s\d][^\s]*)\s*$")
 
 
-def canon(unidad):
+def canon(unidad) -> str:
     """El simbolo canonico de una unidad escrita de cualquier forma."""
     if not isinstance(unidad, str):
         raise ValueError("la unidad se escribe con letras")
@@ -61,12 +63,12 @@ def canon(unidad):
     return clave
 
 
-def factor(unidad):
+def factor(unidad) -> float:
     """Cuantas unidades base vale una unidad."""
     return UNIDADES[canon(unidad)]
 
 
-def convierte(cantidad, desde, hacia):
+def convierte(cantidad, desde, hacia) -> float:
     """Pasa una cantidad de una unidad a otra."""
     if not math.isfinite(cantidad):
         raise ValueError("la cantidad tiene que ser un numero de verdad")
