@@ -3,6 +3,8 @@
 import math
 import re
 
+__all__ = ["canon", "convierte", "factor"]
+
 
 UNIDADES = {
     "m3/s": 1.0,
