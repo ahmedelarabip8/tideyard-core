@@ -3,7 +3,8 @@ import random
 
 import pytest
 
-from caudal import ALIAS, BASE, ESCALA, UNIDADES, canon, convierte, factor
+from caudal import (ALIAS, BASE, ESCALA, UNIDADES, analiza, canon, convierte,
+                    factor)
 
 
 def test_canon_de_los_simbolos_y_de_los_nombres():
@@ -92,3 +93,34 @@ def test_convierte_con_numeros_que_no_lo_son():
     for malo in [float("nan"), float("inf"), float("-inf")]:
         with pytest.raises(ValueError):
             convierte(malo, BASE, BASE)
+
+
+def test_analiza_lo_que_se_escribe_a_mano():
+    assert analiza("1 l/min") == (1.0, "l/min")
+    assert analiza("  2,5 GPM") == (2.5, "gpm")
+    assert analiza("-3l/min") == (-3.0, "l/min")
+
+
+def test_analiza_lo_que_no_es_una_cantidad():
+    malos = ["", "   ", "m3/s", "12", "12 m3/s m3/s", "doce m3/s",
+             "1e3 m3/s", "metro 12"]
+    for malo in malos:
+        with pytest.raises(ValueError):
+            analiza(malo)
+
+
+def test_analiza_todas_las_unidades_de_la_tabla():
+    rnd = random.Random(4)
+    for unidad in sorted(UNIDADES):
+        x = round(rnd.uniform(-500.0, 500.0), 3)
+        leido = analiza(str(x) + " " + unidad)
+        assert leido[1] == unidad
+        assert math.isclose(leido[0], x)
+        assert analiza(str(x) + unidad) == leido
+        assert analiza(" " + str(x) + "  " + unidad.upper() + " ") == leido
+
+
+def test_analiza_la_coma_igual_que_el_punto():
+    assert analiza("2,5 m3/s") == analiza("2.5 m3/s")
+    assert analiza("+2,5 m3/s") == (2.5, "m3/s")
+    assert analiza("-0,25 m3/s") == (-0.25, "m3/s")
