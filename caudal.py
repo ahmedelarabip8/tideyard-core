@@ -5,7 +5,7 @@ from __future__ import annotations
 import math
 import re
 
-__all__ = ["canon", "convierte", "factor"]
+__all__ = ["analiza", "canon", "convierte", "factor"]
 
 
 UNIDADES = {
@@ -73,3 +73,11 @@ def convierte(cantidad, desde, hacia) -> float:
     if not math.isfinite(cantidad):
         raise ValueError("la cantidad tiene que ser un numero de verdad")
     return cantidad * factor(desde) / factor(hacia)
+
+
+def analiza(texto):
+    """Lee "12 m3/s" y devuelve la pareja (12.0, "m3/s")."""
+    trozo = PATRON.match(texto)
+    if trozo is None:
+        raise ValueError("no entiendo la cantidad %r" % texto)
+    return (float(trozo.group(1).replace(",", ".")), canon(trozo.group(2)))
