@@ -5,7 +5,7 @@ from __future__ import annotations
 import math
 import re
 
-__all__ = ["analiza", "canon", "convierte", "factor"]
+__all__ = ["analiza", "canon", "convierte", "factor", "formatea"]
 
 
 UNIDADES = {
@@ -81,3 +81,14 @@ def analiza(texto):
     if trozo is None:
         raise ValueError("no entiendo la cantidad %r" % texto)
     return (float(trozo.group(1).replace(",", ".")), canon(trozo.group(2)))
+
+
+def formatea(cantidad, unidad, cifras=CIFRAS):
+    """La cantidad con su unidad, sin ceros de adorno detras."""
+    clave = canon(unidad)
+    texto = ("%." + str(cifras) + "f") % cantidad
+    if "." in texto:
+        texto = texto.rstrip("0").rstrip(".")
+    if texto in ("", "-", "-0"):
+        texto = "0"
+    return texto + " " + NOMBRES[clave]
