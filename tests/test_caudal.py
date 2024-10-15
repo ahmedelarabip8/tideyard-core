@@ -3,8 +3,8 @@ import random
 
 import pytest
 
-from caudal import (ALIAS, BASE, ESCALA, UNIDADES, analiza, canon, convierte,
-                    factor)
+from caudal import (ALIAS, BASE, CIFRAS, ESCALA, UNIDADES, analiza, canon,
+                    convierte, factor, formatea)
 
 
 def test_canon_de_los_simbolos_y_de_los_nombres():
@@ -124,3 +124,26 @@ def test_analiza_la_coma_igual_que_el_punto():
     assert analiza("2,5 m3/s") == analiza("2.5 m3/s")
     assert analiza("+2,5 m3/s") == (2.5, "m3/s")
     assert analiza("-0,25 m3/s") == (-0.25, "m3/s")
+
+
+def test_formatea_sin_ceros_de_adorno():
+    assert formatea(2.5, "l/min") == "2.5 l/min"
+    assert formatea(1.23456789, "l/min", 3) == "1.235 l/min"
+    assert formatea(0.0, BASE) == "0 m3/s"
+    assert formatea(-0.0000001, BASE, 2) == "0 m3/s"
+
+
+def test_formatea_redondea_a_las_cifras_que_le_pidas():
+    assert formatea(1.5, "l/min", 0) == "2 l/min"
+    assert formatea(1.5, "l/min", 1) == "1.5 l/min"
+    assert formatea(1.5, "l/min", 4) == "1.5 l/min"
+
+
+def test_lo_que_formatea_se_puede_volver_a_leer():
+    rnd = random.Random(5)
+    for _ in range(300):
+        unidad = rnd.choice(sorted(UNIDADES))
+        x = round(rnd.uniform(-500.0, 500.0), 4)
+        cantidad, clave = analiza(formatea(x, unidad, CIFRAS))
+        assert clave == unidad
+        assert math.isclose(cantidad, x, abs_tol=1e-06)
