@@ -147,3 +147,8 @@ def test_lo_que_formatea_se_puede_volver_a_leer():
         cantidad, clave = analiza(formatea(x, unidad, CIFRAS))
         assert clave == unidad
         assert math.isclose(cantidad, x, abs_tol=1e-06)
+
+
+def test_formatea_con_cifras_negativas():
+    with pytest.raises(ValueError):
+        formatea(1.0, BASE, -1)
