@@ -85,6 +85,8 @@ def analiza(texto):
 
 def formatea(cantidad, unidad, cifras=CIFRAS):
     """La cantidad con su unidad, sin ceros de adorno detras."""
+    if cifras < 0:
+        raise ValueError("las cifras no pueden ser negativas")
     clave = canon(unidad)
     texto = ("%." + str(cifras) + "f") % cantidad
     if "." in texto:
