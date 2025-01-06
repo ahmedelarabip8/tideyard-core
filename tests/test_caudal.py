@@ -4,7 +4,7 @@ import random
 import pytest
 
 from caudal import (ALIAS, BASE, CIFRAS, ESCALA, UNIDADES, analiza, canon,
-                    convierte, factor, formatea, mejor)
+                    convierte, factor, formatea, mejor, tabla)
 
 
 def test_canon_de_los_simbolos_y_de_los_nombres():

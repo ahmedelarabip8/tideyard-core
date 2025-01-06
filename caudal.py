@@ -5,7 +5,8 @@ from __future__ import annotations
 import math
 import re
 
-__all__ = ["analiza", "canon", "convierte", "factor", "formatea", "mejor"]
+__all__ = ["analiza", "canon", "convierte", "factor", "formatea", "mejor",
+           "tabla"]
 
 
 UNIDADES = {
@@ -104,3 +105,13 @@ def mejor(cantidad, unidad):
         if abs(en_base) >= UNIDADES[paso]:
             elegida = paso
     return (en_base / UNIDADES[elegida], elegida)
+
+
+def tabla(cantidad, unidad, unidades=None):
+    """La misma cantidad escrita en varias unidades a la vez."""
+    if unidades is None:
+        destinos = list(ESCALA)
+    else:
+        destinos = [canon(u) for u in unidades]
+    en_base = cantidad * factor(unidad)
+    return {u: en_base / UNIDADES[u] for u in destinos}
