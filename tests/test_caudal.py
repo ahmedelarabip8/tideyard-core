@@ -4,7 +4,7 @@ import random
 import pytest
 
 from caudal import (ALIAS, BASE, CIFRAS, ESCALA, UNIDADES, analiza, canon,
-                    convierte, factor, formatea)
+                    convierte, factor, formatea, mejor)
 
 
 def test_canon_de_los_simbolos_y_de_los_nombres():
@@ -152,3 +152,36 @@ def test_lo_que_formatea_se_puede_volver_a_leer():
 def test_formatea_con_cifras_negativas():
     with pytest.raises(ValueError):
         formatea(1.0, BASE, -1)
+
+
+def test_mejor_sube_de_unidad_cuando_toca():
+    valor, clave = mejor(4.166666666666667e-05, BASE)
+    assert clave == "l/min"
+    assert math.isclose(valor, 2.5)
+    valor, clave = mejor(3.0, BASE)
+    assert clave == "m3/s"
+    assert math.isclose(valor, 3.0)
+
+
+def test_mejor_se_para_en_cada_escalon_de_la_escala():
+    for paso in ESCALA:
+        valor, clave = mejor(UNIDADES[paso], BASE)
+        assert clave == paso
+        assert math.isclose(valor, 1.0)
+
+
+def test_mejor_con_el_cero_se_queda_abajo():
+    valor, clave = mejor(0.0, BASE)
+    assert clave == ESCALA[0]
+    assert valor == 0.0
+    assert mejor(-0.0, "l/min")[1] == ESCALA[0]
+
+
+def test_mejor_no_cambia_la_cantidad():
+    rnd = random.Random(6)
+    for _ in range(300):
+        x = rnd.uniform(1e-06, 1e+09)
+        valor, clave = mejor(x, BASE)
+        assert math.isclose(convierte(valor, clave, BASE), x, rel_tol=1e-09)
+        if clave != ESCALA[0]:
+            assert abs(valor) >= 1.0
