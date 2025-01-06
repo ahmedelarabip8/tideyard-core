@@ -5,7 +5,7 @@ from __future__ import annotations
 import math
 import re
 
-__all__ = ["analiza", "canon", "convierte", "factor", "formatea"]
+__all__ = ["analiza", "canon", "convierte", "factor", "formatea", "mejor"]
 
 
 UNIDADES = {
@@ -94,3 +94,13 @@ def formatea(cantidad, unidad, cifras=CIFRAS):
     if texto in ("", "-", "-0"):
         texto = "0"
     return texto + " " + NOMBRES[clave]
+
+
+def mejor(cantidad, unidad):
+    """La misma cantidad en el escalon de ESCALA que mejor se lee."""
+    en_base = cantidad * factor(unidad)
+    elegida = ESCALA[0]
+    for paso in ESCALA:
+        if abs(en_base) >= UNIDADES[paso]:
+            elegida = paso
+    return (en_base / UNIDADES[elegida], elegida)
