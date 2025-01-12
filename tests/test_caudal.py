@@ -185,3 +185,33 @@ def test_mejor_no_cambia_la_cantidad():
         assert math.isclose(convierte(valor, clave, BASE), x, rel_tol=1e-09)
         if clave != ESCALA[0]:
             assert abs(valor) >= 1.0
+
+
+def test_tabla_da_la_escala_entera():
+    salida = tabla(1.0, BASE)
+    assert sorted(salida) == sorted(ESCALA)
+    assert math.isclose(salida["l/h"], 3600000.0000000005)
+    assert math.isclose(salida["l/min"], 60000.0)
+
+
+def test_tabla_con_las_unidades_que_le_pidas():
+    salida = tabla(1.0, BASE, ["m3/h", "l/s"])
+    assert sorted(salida) == ["l/s", "m3/h"]
+    assert math.isclose(salida["l/s"], 1000.0)
+    assert tabla(1.0, BASE, []) == {}
+
+
+def test_tabla_junta_las_formas_de_escribir_lo_mismo():
+    salida = tabla(1.0, BASE, ["l/min", "L/MIN", " l/min "])
+    assert list(salida) == ["l/min"]
+
+
+def test_todo_lo_de_la_tabla_es_la_misma_cantidad():
+    rnd = random.Random(7)
+    todas = sorted(UNIDADES)
+    for _ in range(200):
+        x = rnd.uniform(0.1, 1000.0)
+        unidad = rnd.choice(todas)
+        for clave, valor in tabla(x, unidad, todas).items():
+            assert math.isclose(convierte(valor, clave, unidad), x,
+                                rel_tol=1e-09)
