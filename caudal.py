@@ -6,7 +6,7 @@ import math
 import re
 
 __all__ = ["analiza", "canon", "convierte", "factor", "formatea", "mejor",
-           "tabla"]
+           "suma", "tabla"]
 
 
 UNIDADES = {
@@ -115,3 +115,18 @@ def tabla(cantidad, unidad, unidades=None):
         destinos = [canon(u) for u in unidades]
     en_base = cantidad * factor(unidad)
     return {u: en_base / UNIDADES[u] for u in destinos}
+
+
+def suma(textos, hacia=None):
+    """Suma cantidades escritas y devuelve (total, unidad)."""
+    partes = [analiza(t) for t in textos]
+    if hacia is not None:
+        destino = canon(hacia)
+    elif partes:
+        destino = partes[0][1]
+    else:
+        destino = BASE
+    total = 0.0
+    for cantidad, unidad in partes:
+        total += cantidad * UNIDADES[unidad] / UNIDADES[destino]
+    return (total, destino)
