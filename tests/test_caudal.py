@@ -4,7 +4,7 @@ import random
 import pytest
 
 from caudal import (ALIAS, BASE, CIFRAS, ESCALA, UNIDADES, analiza, canon,
-                    convierte, factor, formatea, mejor, tabla)
+                    convierte, factor, formatea, mejor, suma, tabla)
 
 
 def test_canon_de_los_simbolos_y_de_los_nombres():
@@ -215,3 +215,32 @@ def test_todo_lo_de_la_tabla_es_la_misma_cantidad():
         for clave, valor in tabla(x, unidad, todas).items():
             assert math.isclose(convierte(valor, clave, unidad), x,
                                 rel_tol=1e-09)
+
+
+def test_suma_cantidades_escritas():
+    total, clave = suma(["2 l/min", "500 m3/s"])
+    assert clave == "l/min"
+    assert math.isclose(total, 30000002.0)
+
+
+def test_suma_a_la_unidad_que_le_pidas():
+    total, clave = suma(["2 l/min", "500 m3/s"], "m3/s")
+    assert clave == "m3/s"
+    assert math.isclose(total, 500.0000333333333)
+
+
+def test_suma_de_nada_es_cero_en_la_base():
+    assert suma([]) == (0.0, BASE)
+    assert suma([], "l/min") == (0.0, "l/min")
+
+
+def test_sumar_de_golpe_es_como_sumar_por_partes():
+    rnd = random.Random(8)
+    todas = sorted(UNIDADES)
+    for _ in range(200):
+        textos = [str(round(rnd.uniform(1.0, 100.0), 2)) + " "
+                  + rnd.choice(todas) for _ in range(5)]
+        total, clave = suma(textos, BASE)
+        aparte = sum(suma([t], BASE)[0] for t in textos)
+        assert clave == BASE
+        assert math.isclose(total, aparte, rel_tol=1e-09)
