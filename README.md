@@ -22,3 +22,16 @@ caudal.py  modulo principal
 tests/     tests con pytest
 docs/      notas de diseno
 ```
+
+## API
+
+| funcion | que devuelve |
+| --- | --- |
+| `canon(unidad)` | el simbolo canonico de una unidad |
+| `factor(unidad)` | cuantas unidades base vale |
+| `convierte(cantidad, desde, hacia)` | la cantidad en otra unidad |
+| `analiza(texto)` | la pareja (cantidad, unidad) de un texto |
+| `formatea(cantidad, unidad, cifras=6)` | la cantidad escrita con su unidad |
+| `mejor(cantidad, unidad)` | la cantidad en el escalon que mejor se lee |
+| `tabla(cantidad, unidad, unidades=None)` | la cantidad en varias unidades |
+| `suma(textos, hacia=None)` | el total de varias cantidades escritas |
