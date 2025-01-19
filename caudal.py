@@ -76,7 +76,7 @@ def convierte(cantidad, desde, hacia) -> float:
     return cantidad * factor(desde) / factor(hacia)
 
 
-def analiza(texto):
+def analiza(texto) -> tuple:
     """Lee "12 m3/s" y devuelve la pareja (12.0, "m3/s")."""
     trozo = PATRON.match(texto)
     if trozo is None:
@@ -84,7 +84,7 @@ def analiza(texto):
     return (float(trozo.group(1).replace(",", ".")), canon(trozo.group(2)))
 
 
-def formatea(cantidad, unidad, cifras=CIFRAS):
+def formatea(cantidad, unidad, cifras=CIFRAS) -> str:
     """La cantidad con su unidad, sin ceros de adorno detras."""
     if cifras < 0:
         raise ValueError("las cifras no pueden ser negativas")
@@ -97,7 +97,7 @@ def formatea(cantidad, unidad, cifras=CIFRAS):
     return texto + " " + NOMBRES[clave]
 
 
-def mejor(cantidad, unidad):
+def mejor(cantidad, unidad) -> tuple:
     """La misma cantidad en el escalon de ESCALA que mejor se lee."""
     en_base = cantidad * factor(unidad)
     elegida = ESCALA[0]
@@ -107,7 +107,7 @@ def mejor(cantidad, unidad):
     return (en_base / UNIDADES[elegida], elegida)
 
 
-def tabla(cantidad, unidad, unidades=None):
+def tabla(cantidad, unidad, unidades=None) -> dict:
     """La misma cantidad escrita en varias unidades a la vez."""
     if unidades is None:
         destinos = list(ESCALA)
@@ -117,7 +117,7 @@ def tabla(cantidad, unidad, unidades=None):
     return {u: en_base / UNIDADES[u] for u in destinos}
 
 
-def suma(textos, hacia=None):
+def suma(textos, hacia=None) -> tuple:
     """Suma cantidades escritas y devuelve (total, unidad)."""
     partes = [analiza(t) for t in textos]
     if hacia is not None:
