@@ -35,3 +35,11 @@ docs/      notas de diseno
 | `mejor(cantidad, unidad)` | la cantidad en el escalon que mejor se lee |
 | `tabla(cantidad, unidad, unidades=None)` | la cantidad en varias unidades |
 | `suma(textos, hacia=None)` | el total de varias cantidades escritas |
+
+## Medir
+
+El banco de pruebas vive en `bench/` y se lanza como modulo, siempre desde la raiz del repo:
+
+```
+python -m bench.medir
+```
