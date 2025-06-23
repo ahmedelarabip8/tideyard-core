@@ -1,5 +1,7 @@
 # tideyard-core
 
+![tests](https://github.com/ahmedelarabip8/tideyard-core/actions/workflows/tests.yml/badge.svg)
+
 Caudales en litros por minuto, m3/h, galones por minuto y cfm.
 
 ## Uso
